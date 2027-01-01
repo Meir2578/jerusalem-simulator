@@ -28,12 +28,12 @@ export class Crowd {
     this.spawnTimer = 4;
     this.elapsed = 0;
 
-    const legGeo = new THREE.CylinderGeometry(0.13, 0.16, 0.62, 5);
-    legGeo.translate(0, 0.31, 0);
-    const torsoGeo = new THREE.CylinderGeometry(0.17, 0.2, 0.92, 5);
-    torsoGeo.translate(0, 1.06, 0);
-    const headGeo = new THREE.SphereGeometry(0.15, 6, 5);
-    headGeo.translate(0, 1.63, 0);
+    const legGeo = new THREE.CylinderGeometry(0.12, 0.15, 0.76, 5);
+    legGeo.translate(0, 0.38, 0);
+    const torsoGeo = new THREE.CylinderGeometry(0.15, 0.19, 0.86, 5);
+    torsoGeo.translate(0, 1.18, 0);
+    const headGeo = new THREE.SphereGeometry(0.14, 6, 5);
+    headGeo.translate(0, 1.73, 0);
     const mat = new THREE.MeshLambertMaterial({});
     this.legs = new THREE.InstancedMesh(legGeo, mat, PED_COUNT);
     this.bodies = new THREE.InstancedMesh(torsoGeo, mat, PED_COUNT);
@@ -175,7 +175,7 @@ export class Crowd {
     // --- apparitions ---
     if (spawnAllowed) {
       this.spawnTimer -= dt;
-      if (this.spawnTimer <= 0 && this.waves.length < 5) {
+      if (this.spawnTimer <= 0 && this.waves.length < 4) {
         const busy = new Set(this.waves.map((w) => w.key));
         const pool = this.anchors.filter((a) => !busy.has(a.key));
         if (pool.length) {
@@ -184,7 +184,8 @@ export class Crowd {
           if (ctx.onSpawn) ctx.onSpawn(w);
         }
         const pressure = Math.min(0.55, this.waves.length * 0.12);
-        this.spawnTimer = this.waves.length < 2 ? rand(5, 8) : rand(13, 20) - pressure * 8;
+        this.spawnTimer = this.waves.length < 2 ? rand(5, 8)
+          : (this.waves.length >= 3 ? rand(22, 32) : rand(17, 26)) - pressure * 6;
       }
     }
 
@@ -209,7 +210,7 @@ export class Crowd {
       }
 
       // tension
-      let d = 0.85 + w.size * 0.055;
+      let d = 0.45 + w.size * 0.03;
       if (w.containT > 0) d -= 1.35;
       if (w.talkT > 0) d -= 3.6;
       if (w.disperseT > 0) d -= 2.4;

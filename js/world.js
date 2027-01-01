@@ -297,11 +297,11 @@ export function buildWorld(scene) {
     cap.position.set(gateX, 21.4, tz);
     root.add(cap);
   }
-  const archTop = new THREE.Mesh(new THREE.BoxGeometry(7.5, 7, 26), wallMat);
-  archTop.position.set(gateX, 14, 0);
+  const archTop = new THREE.Mesh(new THREE.BoxGeometry(7.5, 4.5, 26), wallMat);
+  archTop.position.set(gateX, 13.2, 0);
   root.add(archTop);
   const archBand = new THREE.Mesh(new THREE.BoxGeometry(8.5, 1, 27), new THREE.MeshLambertMaterial({ color: '#e2d2ab' }));
-  archBand.position.set(gateX, 10.2, 0);
+  archBand.position.set(gateX, 10.6, 0);
   root.add(archBand);
 
   // dômes génériques + minaret au loin (derrière la porte et au nord)
@@ -309,7 +309,7 @@ export function buildWorld(scene) {
   const hill = new THREE.Mesh(new THREE.ConeGeometry(110, 30, 12), new THREE.MeshLambertMaterial({ color: '#c0ad84' }));
   hill.position.set(60, -6, -125);
   root.add(hill);
-  const domes = [[150, 20, -30, 9], [172, 17, -8, 7], [-34, 16, -100, 8]];
+  const domes = [[168, 20, -48, 9], [192, 17, -22, 7], [-34, 16, -100, 8]];
   for (const [dx, dy, dz, r] of domes) {
     const base = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.92, r, 8, 8), wallMat);
     base.position.set(dx, dy - 5, dz);
@@ -319,10 +319,10 @@ export function buildWorld(scene) {
     root.add(dome);
   }
   const minaret = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 2.1, 26, 6), wallMat);
-  minaret.position.set(168, 11, -22);
+  minaret.position.set(196, 13, -62);
   root.add(minaret);
   const minaretTop = new THREE.Mesh(new THREE.ConeGeometry(2.3, 4.5, 6), domeMat);
-  minaretTop.position.set(168, 26, -22);
+  minaretTop.position.set(196, 28, -62);
   root.add(minaretTop);
 
   // ---------- arbres, lampadaires, abri du tram ----------

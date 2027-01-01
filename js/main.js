@@ -251,9 +251,12 @@ function tick() {
       }
     });
 
-    // score continu : plus la tension est basse, plus on marque
-    for (const w of crowd.waves) {
-      if (w.tension < 60) state.score += ((60 - w.tension) / 60) * 3.2 * dt;
+    // score continu : plus la tension moyenne est basse, plus on marque
+    if (crowd.waves.length) {
+      let sum = 0;
+      for (const w of crowd.waves) sum += w.tension;
+      const avg = sum / crowd.waves.length;
+      if (avg < 60) state.score += ((60 - avg) / 60) * 3.4 * dt;
     }
     if (state.score > state.best) {
       state.best = state.score;
