@@ -210,7 +210,7 @@ export class Crowd {
       }
 
       // tension
-      let d = 0.45 + w.size * 0.03;
+      let d = 0.28 + w.size * 0.022;
       if (w.containT > 0) d -= 1.35;
       if (w.talkT > 0) d -= 3.6;
       if (w.disperseT > 0) d -= 2.4;
