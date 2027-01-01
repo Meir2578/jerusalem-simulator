@@ -63,22 +63,19 @@ addEventListener('blur', () => keys.clear());
 
 canvas.addEventListener('mousedown', (e) => {
   if (!state.running || isTouch) return;
-  if (document.pointerLockElement !== canvas) {
-    const p = canvas.requestPointerLock?.();
-    if (p && p.catch) p.catch(() => {});
-    dragging = true;
-    lastPtr = { x: e.clientX, y: e.clientY };
-  }
+  dragging = true;
+  lastPtr = { x: e.clientX, y: e.clientY };
+  canvas.style.cursor = 'grabbing';
 });
-addEventListener('mouseup', () => { dragging = false; lastPtr = null; });
+addEventListener('mouseup', () => { dragging = false; lastPtr = null; canvas.style.cursor = 'grab'; });
 addEventListener('mousemove', (e) => {
   if (!state.running) return;
-  let dx = 0, dy = 0;
-  if (document.pointerLockElement === canvas) { dx = e.movementX; dy = e.movementY; }
-  else if (dragging && lastPtr) { dx = e.clientX - lastPtr.x; dy = e.clientY - lastPtr.y; lastPtr = { x: e.clientX, y: e.clientY }; }
-  else return;
-  state.camYaw -= dx * 0.0032;
-  state.camPitch = Math.max(-0.32, Math.min(0.62, state.camPitch + dy * 0.0026));
+  if (!dragging || !lastPtr) return;
+  const dx = e.clientX - lastPtr.x, dy = e.clientY - lastPtr.y;
+  lastPtr = { x: e.clientX, y: e.clientY };
+  if (Math.abs(dx) > 160 || Math.abs(dy) > 160) return;
+  state.camYaw -= dx * 0.0045;
+  state.camPitch = Math.max(-0.05, Math.min(0.55, state.camPitch + dy * 0.0032));
 });
 
 // tactile : joystick + glisser pour regarder
@@ -95,7 +92,7 @@ if (isTouch) {
   canvas.addEventListener('pointermove', (e) => {
     if (e.pointerId !== lookId || !lookPrev) return;
     state.camYaw -= (e.clientX - lookPrev.x) * 0.005;
-    state.camPitch = Math.max(-0.32, Math.min(0.62, state.camPitch + (e.clientY - lookPrev.y) * 0.004));
+    state.camPitch = Math.max(-0.05, Math.min(0.55, state.camPitch + (e.clientY - lookPrev.y) * 0.004));
     lookPrev = { x: e.clientX, y: e.clientY };
   });
   const endLook = (e) => { if (e.pointerId === lookId) { lookId = null; lookPrev = null; } };
@@ -297,7 +294,7 @@ function tick() {
   }
   const want = new THREE.Vector3(
     player.x + dirx * state.camDist * t,
-    2.6 + state.camDist * t * sp,
+    Math.max(1.3, 2.6 + state.camDist * t * sp),
     player.z + dirz * state.camDist * t
   );
   camPos.lerp(want, Math.min(1, dt * 6));
@@ -326,7 +323,7 @@ $('#startBtn').addEventListener('click', () => {
   state.running = true;
   crowd.spawnTimer = 1.2;
   clock.getDelta();
-  if (!isTouch) { const p = canvas.requestPointerLock?.(); if (p && p.catch) p.catch(() => {}); }
+  canvas.style.cursor = 'grab';
 });
 $('#best').textContent = Math.round(state.best);
 tick();
