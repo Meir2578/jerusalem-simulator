@@ -282,10 +282,10 @@ function tick() {
   // caméra troisième personne (elle ne rentre pas dans les immeubles)
   const cp = Math.cos(state.camPitch), sp = Math.sin(state.camPitch);
   const dirx = -Math.sin(state.camYaw) * cp, dirz = -Math.cos(state.camYaw) * cp;
-  let t = 1;
-  for (; t > 0.28; t -= 0.08) {
-    const cx = player.x + dirx * state.camDist * t;
-    const cz = player.z + dirz * state.camDist * t;
+  let camT = 1;
+  for (; camT > 0.28; camT -= 0.08) {
+    const cx = player.x + dirx * state.camDist * camT;
+    const cz = player.z + dirz * state.camDist * camT;
     let hit = false;
     for (const c of world.colliders) {
       if (cx > c.minX - 0.7 && cx < c.maxX + 0.7 && cz > c.minZ - 0.7 && cz < c.maxZ + 0.7) { hit = true; break; }
@@ -293,9 +293,9 @@ function tick() {
     if (!hit) break;
   }
   const want = new THREE.Vector3(
-    player.x + dirx * state.camDist * t,
-    Math.max(1.3, 2.6 + state.camDist * t * sp),
-    player.z + dirz * state.camDist * t
+    player.x + dirx * state.camDist * camT,
+    Math.max(1.3, 2.6 + state.camDist * camT * sp),
+    player.z + dirz * state.camDist * camT
   );
   camPos.lerp(want, Math.min(1, dt * 6));
   camera.position.copy(camPos);
